@@ -17,6 +17,48 @@ msgstr ""
 msgid "Flooring Calculator for WooCommerce"
 msgstr ""
 
+#. Found in faq paragraph.
+msgid ""
+"Yes. Turn on \"Show price per m², m or kg\" in the settings. The plugin "
+"divides the product price by the size per unit and shows the result next to "
+"the pack price, in product lists and on the product page. It is off by "
+"default, so it does not appear twice if your theme or another plugin already"
+" shows a unit price."
+msgstr ""
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. Open the room calculator, enter the first room and click \"Add room\" "
+"for each further one. The plugin adds up the areas, or the perimeters for "
+"skirting boards, and fills in the quantity."
+msgstr ""
+
+#. Found in faq header.
+msgid "Can I show the price per square meter in WooCommerce?"
+msgstr ""
+
+#. Found in faq header.
+msgid "Can customers calculate several rooms at once?"
+msgstr ""
+
+#. Found in description list item.
+msgid ""
+"Price per m², m or kg in product lists and on the product page, for example "
+"\"16.95 € / m²\" (optional)"
+msgstr ""
+
+#. Found in description list item.
+msgid ""
+"Live total price with or without tax, as set in WooCommerce; on sale items "
+"also the regular total and the saving"
+msgstr ""
+
+#. Found in description list item.
+msgid ""
+"Several rooms: add a row per room, the calculator sums up the areas or "
+"perimeters"
+msgstr ""
+
 #. Found in description paragraph.
 msgid ""
 "Think of it as a free measurement price calculator made for flooring: an m2 "
@@ -295,7 +337,7 @@ msgid "Translation ready, German included (formal and informal)"
 msgstr ""
 
 #. Found in description list item.
-msgid "PHP 7.4 to 8.5, WordPress 6.5 or later, WooCommerce 8.0 or later"
+msgid "PHP 7.4 to 8.6, WordPress 6.5 or later, WooCommerce 8.0 or later"
 msgstr ""
 
 #. Found in description list item.
@@ -329,8 +371,8 @@ msgstr ""
 
 #. Found in description list item.
 msgid ""
-"Settings: waste defaults, total price on or off, stock display, note for "
-"goods sold by the meter, available quantity types"
+"Settings: waste defaults, total price on or off, price per m², stock "
+"display, note for goods sold by the meter, available quantity types"
 msgstr ""
 
 #. Found in description list item.
@@ -423,12 +465,6 @@ msgstr ""
 msgid ""
 "Notices when a minimum quantity applies or when stock is lower than the "
 "requested amount"
-msgstr ""
-
-#. Found in description list item.
-msgid ""
-"Live total price including tax; on sale items also the regular total and the"
-" saving"
 msgstr ""
 
 #. Found in description list item.
@@ -687,6 +723,39 @@ msgstr ""
 msgid ""
 "Flooring: enter the area, get the number of packs and the total price, "
 "optionally with waste."
+msgstr ""
+
+#. Found in changelog list item.
+msgid "Tested with WordPress 7.2, WooCommerce 11.4 and PHP 8.6."
+msgstr ""
+
+#. Found in changelog list item.
+msgid ""
+"Fix: areas keep their decimals in shops that show prices without decimals."
+msgstr ""
+
+#. Found in changelog list item.
+msgid ""
+"Fix: total price and tax note follow the WooCommerce tax settings, \"incl. "
+"VAT\" no longer shows in shops without tax or with net prices."
+msgstr ""
+
+#. Found in changelog list item.
+msgid ""
+"Fix: amounts of 1,000 and more were read wrongly once the field showed a "
+"thousands separator."
+msgstr ""
+
+#. Found in changelog list item.
+msgid ""
+"New setting: price per m², m or kg in product lists and on the product page "
+"(off by default)."
+msgstr ""
+
+#. Found in changelog list item.
+msgid ""
+"Room calculator: customers can add several rooms, areas and perimeters are "
+"summed up."
 msgstr ""
 
 #. Found in changelog list item.

@@ -388,10 +388,6 @@ msgid "Translation ready, German included (formal and informal)"
 msgstr "Übersetzungsfertig, Deutsch enthalten (Sie und du)"
 
 #. Found in description list item.
-msgid "PHP 7.4 to 8.5, WordPress 6.5 or later, WooCommerce 8.0 or later"
-msgstr "PHP 7.4 bis 8.5, WordPress ab 6.5, WooCommerce ab 8.0"
-
-#. Found in description list item.
 msgid ""
 "Compatible with High-Performance Order Storage (HPOS) and the cart and "
 "checkout blocks"
@@ -431,14 +427,6 @@ msgid ""
 msgstr ""
 "Eigene Felder aus einer früheren Lösung lassen sich per Filter einmalig "
 "übernehmen"
-
-#. Found in description list item.
-msgid ""
-"Settings: waste defaults, total price on or off, stock display, note for "
-"goods sold by the meter, available quantity types"
-msgstr ""
-"Einstellungen: Verschnitt-Vorgaben, Gesamtpreis an oder aus, "
-"Bestandsanzeige, Hinweis bei Meterware, verfügbare Mengenangaben"
 
 #. Found in description list item.
 msgid ""
@@ -561,14 +549,6 @@ msgid ""
 msgstr ""
 "Hinweise, wenn eine Mindestabnahme gilt oder der Bestand unter der "
 "gewünschten Menge liegt"
-
-#. Found in description list item.
-msgid ""
-"Live total price including tax; on sale items also the regular total and the"
-" saving"
-msgstr ""
-"Gesamtpreis live inklusive MwSt.; bei reduzierten Artikeln auch der reguläre"
-" Gesamtpreis und die Ersparnis"
 
 #. Found in description list item.
 msgid ""
@@ -1016,3 +996,115 @@ msgid ""
 msgstr ""
 "Variable Produkte: Rechner, Gesamtpreis und Warenkorb-Button stehen in einer"
 " Linie, wenn ein Musterbestell-Plugin Abstände im Variantenformular ergänzt."
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. Turn on \"Show price per m², m or kg\" in the settings. The plugin "
+"divides the product price by the size per unit and shows the result next to "
+"the pack price, in product lists and on the product page. It is off by "
+"default, so it does not appear twice if your theme or another plugin already"
+" shows a unit price."
+msgstr ""
+"Ja. Schalten Sie in den Einstellungen „Preis pro m², m oder kg anzeigen“ "
+"ein. Das Plugin teilt den Produktpreis durch die Größe je Einheit und zeigt "
+"das Ergebnis neben dem Paketpreis, in Produktlisten und auf der "
+"Produktseite. Ab Werk ist die Option aus, damit der Preis nicht doppelt "
+"erscheint, falls Ihr Theme oder ein anderes Plugin bereits einen Grundpreis "
+"zeigt."
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. Open the room calculator, enter the first room and click \"Add room\" "
+"for each further one. The plugin adds up the areas, or the perimeters for "
+"skirting boards, and fills in the quantity."
+msgstr ""
+"Ja. Öffnen Sie den Raumrechner, geben Sie den ersten Raum ein und klicken "
+"Sie für jeden weiteren auf „Raum hinzufügen“. Das Plugin addiert die "
+"Flächen, bei Sockelleisten die Umfänge, und trägt die Menge ein."
+
+#. Found in faq header.
+msgid "Can I show the price per square meter in WooCommerce?"
+msgstr "Kann ich in WooCommerce den Preis pro Quadratmeter anzeigen?"
+
+#. Found in faq header.
+msgid "Can customers calculate several rooms at once?"
+msgstr "Können Kunden mehrere Räume auf einmal berechnen?"
+
+#. Found in description list item.
+msgid ""
+"Price per m², m or kg in product lists and on the product page, for example "
+"\"16.95 € / m²\" (optional)"
+msgstr ""
+"Preis je m², m oder kg in Produktlisten und auf der Produktseite, zum "
+"Beispiel „16,95 € / m²“ (optional)"
+
+#. Found in description list item.
+msgid ""
+"Live total price with or without tax, as set in WooCommerce; on sale items "
+"also the regular total and the saving"
+msgstr ""
+"Gesamtpreis live mit oder ohne Steuer, wie in WooCommerce eingestellt; bei "
+"Angeboten auch der reguläre Gesamtpreis und die Ersparnis"
+
+#. Found in description list item.
+msgid ""
+"Several rooms: add a row per room, the calculator sums up the areas or "
+"perimeters"
+msgstr ""
+"Mehrere Räume: eine Zeile je Raum, der Rechner addiert Flächen oder Umfänge"
+
+#. Found in description list item.
+msgid "PHP 7.4 to 8.6, WordPress 6.5 or later, WooCommerce 8.0 or later"
+msgstr "PHP 7.4 bis 8.6, WordPress 6.5 oder neuer, WooCommerce 8.0 oder neuer"
+
+#. Found in description list item.
+msgid ""
+"Settings: waste defaults, total price on or off, price per m², stock "
+"display, note for goods sold by the meter, available quantity types"
+msgstr ""
+"Einstellungen: Vorgaben für den Verschnitt, Gesamtpreis an oder aus, Preis "
+"je m², Bestandsanzeige, Hinweis für Meterware, verfügbare Mengentypen"
+
+#. Found in changelog list item.
+msgid "Tested with WordPress 7.2, WooCommerce 11.4 and PHP 8.6."
+msgstr "Getestet mit WordPress 7.2, WooCommerce 11.4 und PHP 8.6."
+
+#. Found in changelog list item.
+msgid ""
+"Fix: areas keep their decimals in shops that show prices without decimals."
+msgstr ""
+"Behoben: Flächen behalten ihre Nachkommastellen in Shops, die Preise ohne "
+"Nachkommastellen anzeigen."
+
+#. Found in changelog list item.
+msgid ""
+"Fix: total price and tax note follow the WooCommerce tax settings, \"incl. "
+"VAT\" no longer shows in shops without tax or with net prices."
+msgstr ""
+"Behoben: Gesamtpreis und Steuerhinweis folgen den Steuereinstellungen von "
+"WooCommerce, „inkl. MwSt.“ erscheint nicht mehr in Shops ohne Steuer oder "
+"mit Nettopreisen."
+
+#. Found in changelog list item.
+msgid ""
+"Fix: amounts of 1,000 and more were read wrongly once the field showed a "
+"thousands separator."
+msgstr ""
+"Behoben: Mengen ab 1.000 wurden falsch gelesen, sobald das Feld ein "
+"Tausendertrennzeichen zeigte."
+
+#. Found in changelog list item.
+msgid ""
+"New setting: price per m², m or kg in product lists and on the product page "
+"(off by default)."
+msgstr ""
+"Neue Einstellung: Preis je m², m oder kg in Produktlisten und auf der "
+"Produktseite (ab Werk aus)."
+
+#. Found in changelog list item.
+msgid ""
+"Room calculator: customers can add several rooms, areas and perimeters are "
+"summed up."
+msgstr ""
+"Raumrechner: Kunden können mehrere Räume hinzufügen, Flächen und Umfänge "
+"werden addiert."

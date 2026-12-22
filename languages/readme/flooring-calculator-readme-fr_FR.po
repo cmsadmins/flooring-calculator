@@ -395,11 +395,6 @@ msgid "Translation ready, German included (formal and informal)"
 msgstr "Prêt pour la traduction, allemand inclus (formel et informel)"
 
 #. Found in description list item.
-msgid "PHP 7.4 to 8.5, WordPress 6.5 or later, WooCommerce 8.0 or later"
-msgstr ""
-"PHP 7.4 à 8.5, WordPress 6.5 ou plus récent, WooCommerce 8.0 ou plus récent"
-
-#. Found in description list item.
 msgid ""
 "Compatible with High-Performance Order Storage (HPOS) and the cart and "
 "checkout blocks"
@@ -439,15 +434,6 @@ msgid ""
 msgstr ""
 "Les champs personnalisés existants d'une solution précédente peuvent être "
 "migrés une fois avec un filtre"
-
-#. Found in description list item.
-msgid ""
-"Settings: waste defaults, total price on or off, stock display, note for "
-"goods sold by the meter, available quantity types"
-msgstr ""
-"Réglages : valeurs de chutes par défaut, prix total activé ou non, affichage"
-" du stock, remarque pour les articles vendus au mètre, types de quantité "
-"disponibles"
 
 #. Found in description list item.
 msgid ""
@@ -573,14 +559,6 @@ msgid ""
 msgstr ""
 "Avertissements lorsqu'une quantité minimale s'applique ou que le stock est "
 "inférieur à la quantité demandée"
-
-#. Found in description list item.
-msgid ""
-"Live total price including tax; on sale items also the regular total and the"
-" saving"
-msgstr ""
-"Prix total en direct TTC ; pour les articles en promotion, aussi le total au"
-" prix normal et l'économie réalisée"
 
 #. Found in description list item.
 msgid ""
@@ -1039,3 +1017,119 @@ msgstr ""
 "Produits variables : le calculateur, l’encadré du prix total et le bouton "
 "d’ajout au panier restent alignés lorsqu’une extension d’échantillons ajoute"
 " des marges au formulaire de variation."
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. Turn on \"Show price per m², m or kg\" in the settings. The plugin "
+"divides the product price by the size per unit and shows the result next to "
+"the pack price, in product lists and on the product page. It is off by "
+"default, so it does not appear twice if your theme or another plugin already"
+" shows a unit price."
+msgstr ""
+"Oui. Activez « Afficher le prix par m², m ou kg » dans les réglages. "
+"L’extension divise le prix du produit par la taille de l’unité et affiche le"
+" résultat à côté du prix du paquet, dans les listes de produits et sur la "
+"page produit. L’option est désactivée par défaut, afin que le prix "
+"n’apparaisse pas deux fois si votre thème ou une autre extension affiche "
+"déjà un prix unitaire."
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. Open the room calculator, enter the first room and click \"Add room\" "
+"for each further one. The plugin adds up the areas, or the perimeters for "
+"skirting boards, and fills in the quantity."
+msgstr ""
+"Oui. Ouvrez le calculateur de pièce, saisissez la première pièce et cliquez "
+"sur « Ajouter une pièce » pour chaque pièce supplémentaire. L’extension "
+"additionne les surfaces, ou les périmètres pour les plinthes, et remplit la "
+"quantité."
+
+#. Found in faq header.
+msgid "Can I show the price per square meter in WooCommerce?"
+msgstr "Puis-je afficher le prix au mètre carré dans WooCommerce ?"
+
+#. Found in faq header.
+msgid "Can customers calculate several rooms at once?"
+msgstr "Les clients peuvent-ils calculer plusieurs pièces à la fois ?"
+
+#. Found in description list item.
+msgid ""
+"Price per m², m or kg in product lists and on the product page, for example "
+"\"16.95 € / m²\" (optional)"
+msgstr ""
+"Prix au m², au m ou au kg dans les listes de produits et sur la page "
+"produit, par exemple « 16,95 € / m² » (facultatif)"
+
+#. Found in description list item.
+msgid ""
+"Live total price with or without tax, as set in WooCommerce; on sale items "
+"also the regular total and the saving"
+msgstr ""
+"Prix total en direct avec ou sans taxe, selon les réglages de WooCommerce ; "
+"pour les produits en promotion, aussi le total normal et l’économie"
+
+#. Found in description list item.
+msgid ""
+"Several rooms: add a row per room, the calculator sums up the areas or "
+"perimeters"
+msgstr ""
+"Plusieurs pièces : ajoutez une ligne par pièce, le calculateur additionne "
+"les surfaces ou les périmètres"
+
+#. Found in description list item.
+msgid "PHP 7.4 to 8.6, WordPress 6.5 or later, WooCommerce 8.0 or later"
+msgstr ""
+"PHP 7.4 à 8.6, WordPress 6.5 ou plus récent, WooCommerce 8.0 ou plus récent"
+
+#. Found in description list item.
+msgid ""
+"Settings: waste defaults, total price on or off, price per m², stock "
+"display, note for goods sold by the meter, available quantity types"
+msgstr ""
+"Réglages : valeurs par défaut des chutes, prix total activé ou non, prix au "
+"m², affichage du stock, note pour les produits vendus au mètre, types de "
+"quantité disponibles"
+
+#. Found in changelog list item.
+msgid "Tested with WordPress 7.2, WooCommerce 11.4 and PHP 8.6."
+msgstr "Testé avec WordPress 7.2, WooCommerce 11.4 et PHP 8.6."
+
+#. Found in changelog list item.
+msgid ""
+"Fix: areas keep their decimals in shops that show prices without decimals."
+msgstr ""
+"Correction : les surfaces gardent leurs décimales dans les boutiques qui "
+"affichent les prix sans décimales."
+
+#. Found in changelog list item.
+msgid ""
+"Fix: total price and tax note follow the WooCommerce tax settings, \"incl. "
+"VAT\" no longer shows in shops without tax or with net prices."
+msgstr ""
+"Correction : le prix total et la mention de taxe suivent les réglages de "
+"taxe de WooCommerce, « TVA incluse » n’apparaît plus dans les boutiques sans"
+" taxe ou avec des prix hors taxe."
+
+#. Found in changelog list item.
+msgid ""
+"Fix: amounts of 1,000 and more were read wrongly once the field showed a "
+"thousands separator."
+msgstr ""
+"Correction : les valeurs de 1 000 et plus étaient mal lues dès que le champ "
+"affichait un séparateur de milliers."
+
+#. Found in changelog list item.
+msgid ""
+"New setting: price per m², m or kg in product lists and on the product page "
+"(off by default)."
+msgstr ""
+"Nouveau réglage : prix au m², au m ou au kg dans les listes de produits et "
+"sur la page produit (désactivé par défaut)."
+
+#. Found in changelog list item.
+msgid ""
+"Room calculator: customers can add several rooms, areas and perimeters are "
+"summed up."
+msgstr ""
+"Calculateur de pièce : les clients peuvent ajouter plusieurs pièces, les "
+"surfaces et les périmètres sont additionnés."

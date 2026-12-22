@@ -391,11 +391,6 @@ msgid "Translation ready, German included (formal and informal)"
 msgstr "Pronto per la traduzione, tedesco incluso (formale e informale)"
 
 #. Found in description list item.
-msgid "PHP 7.4 to 8.5, WordPress 6.5 or later, WooCommerce 8.0 or later"
-msgstr ""
-"PHP da 7.4 a 8.5, WordPress 6.5 o successivo, WooCommerce 8.0 o successivo"
-
-#. Found in description list item.
 msgid ""
 "Compatible with High-Performance Order Storage (HPOS) and the cart and "
 "checkout blocks"
@@ -435,15 +430,6 @@ msgid ""
 msgstr ""
 "I campi personalizzati esistenti di una soluzione precedente possono essere "
 "migrati una volta con un filtro"
-
-#. Found in description list item.
-msgid ""
-"Settings: waste defaults, total price on or off, stock display, note for "
-"goods sold by the meter, available quantity types"
-msgstr ""
-"Impostazioni: valori predefiniti dello sfrido, prezzo totale attivo o "
-"disattivo, visualizzazione delle scorte, nota per la merce venduta al metro,"
-" tipi di quantità disponibili"
 
 #. Found in description list item.
 msgid ""
@@ -569,14 +555,6 @@ msgid ""
 msgstr ""
 "Avvisi quando vale un ordine minimo o quando le scorte sono inferiori alla "
 "quantità richiesta"
-
-#. Found in description list item.
-msgid ""
-"Live total price including tax; on sale items also the regular total and the"
-" saving"
-msgstr ""
-"Prezzo totale in tempo reale con IVA inclusa; per gli articoli in offerta "
-"anche il totale a prezzo pieno e il risparmio"
 
 #. Found in description list item.
 msgid ""
@@ -1034,3 +1012,119 @@ msgstr ""
 "Prodotti variabili: il calcolatore, il riquadro del prezzo totale e il "
 "pulsante di aggiunta al carrello restano allineati quando un plugin per "
 "campioni aggiunge margini al modulo delle varianti."
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. Turn on \"Show price per m², m or kg\" in the settings. The plugin "
+"divides the product price by the size per unit and shows the result next to "
+"the pack price, in product lists and on the product page. It is off by "
+"default, so it does not appear twice if your theme or another plugin already"
+" shows a unit price."
+msgstr ""
+"Sì. Attiva \"Mostra prezzo al m², m o kg\" nelle impostazioni. Il plugin "
+"divide il prezzo del prodotto per la dimensione dell’unità e mostra il "
+"risultato accanto al prezzo della confezione, negli elenchi dei prodotti e "
+"nella pagina del prodotto. È disattivato in modo predefinito, così il prezzo"
+" non compare due volte se il tema o un altro plugin mostra già un prezzo "
+"unitario."
+
+#. Found in faq paragraph.
+msgid ""
+"Yes. Open the room calculator, enter the first room and click \"Add room\" "
+"for each further one. The plugin adds up the areas, or the perimeters for "
+"skirting boards, and fills in the quantity."
+msgstr ""
+"Sì. Apri il calcolatore del locale, inserisci il primo locale e fai clic su "
+"\"Aggiungi locale\" per ognuno degli altri. Il plugin somma le superfici, o "
+"i perimetri per i battiscopa, e compila la quantità."
+
+#. Found in faq header.
+msgid "Can I show the price per square meter in WooCommerce?"
+msgstr "Posso mostrare il prezzo al metro quadro in WooCommerce?"
+
+#. Found in faq header.
+msgid "Can customers calculate several rooms at once?"
+msgstr "I clienti possono calcolare più locali in una volta?"
+
+#. Found in description list item.
+msgid ""
+"Price per m², m or kg in product lists and on the product page, for example "
+"\"16.95 € / m²\" (optional)"
+msgstr ""
+"Prezzo per m², m o kg negli elenchi dei prodotti e nella pagina del "
+"prodotto, per esempio \"16,95 € / m²\" (facoltativo)"
+
+#. Found in description list item.
+msgid ""
+"Live total price with or without tax, as set in WooCommerce; on sale items "
+"also the regular total and the saving"
+msgstr ""
+"Prezzo totale in tempo reale con o senza imposte, come impostato in "
+"WooCommerce; per i prodotti in offerta anche il totale normale e il "
+"risparmio"
+
+#. Found in description list item.
+msgid ""
+"Several rooms: add a row per room, the calculator sums up the areas or "
+"perimeters"
+msgstr ""
+"Più locali: aggiungi una riga per locale, il calcolatore somma le superfici "
+"o i perimetri"
+
+#. Found in description list item.
+msgid "PHP 7.4 to 8.6, WordPress 6.5 or later, WooCommerce 8.0 or later"
+msgstr ""
+"PHP da 7.4 a 8.6, WordPress 6.5 o successivo, WooCommerce 8.0 o successivo"
+
+#. Found in description list item.
+msgid ""
+"Settings: waste defaults, total price on or off, price per m², stock "
+"display, note for goods sold by the meter, available quantity types"
+msgstr ""
+"Impostazioni: valori predefiniti dello sfrido, prezzo totale attivo o no, "
+"prezzo per m², visualizzazione delle scorte, nota per la merce venduta al "
+"metro, tipi di quantità disponibili"
+
+#. Found in changelog list item.
+msgid "Tested with WordPress 7.2, WooCommerce 11.4 and PHP 8.6."
+msgstr "Testato con WordPress 7.2, WooCommerce 11.4 e PHP 8.6."
+
+#. Found in changelog list item.
+msgid ""
+"Fix: areas keep their decimals in shops that show prices without decimals."
+msgstr ""
+"Correzione: le superfici mantengono i decimali nei negozi che mostrano i "
+"prezzi senza decimali."
+
+#. Found in changelog list item.
+msgid ""
+"Fix: total price and tax note follow the WooCommerce tax settings, \"incl. "
+"VAT\" no longer shows in shops without tax or with net prices."
+msgstr ""
+"Correzione: il prezzo totale e la nota sulle imposte seguono le impostazioni"
+" fiscali di WooCommerce, \"IVA inclusa\" non compare più nei negozi senza "
+"imposte o con prezzi netti."
+
+#. Found in changelog list item.
+msgid ""
+"Fix: amounts of 1,000 and more were read wrongly once the field showed a "
+"thousands separator."
+msgstr ""
+"Correzione: i valori da 1.000 in su venivano letti in modo errato quando il "
+"campo mostrava il separatore delle migliaia."
+
+#. Found in changelog list item.
+msgid ""
+"New setting: price per m², m or kg in product lists and on the product page "
+"(off by default)."
+msgstr ""
+"Nuova impostazione: prezzo per m², m o kg negli elenchi dei prodotti e nella"
+" pagina del prodotto (disattivata in modo predefinito)."
+
+#. Found in changelog list item.
+msgid ""
+"Room calculator: customers can add several rooms, areas and perimeters are "
+"summed up."
+msgstr ""
+"Calcolatore del locale: i clienti possono aggiungere più locali, le "
+"superfici e i perimetri vengono sommati."
