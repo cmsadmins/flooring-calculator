@@ -24,13 +24,15 @@ final class CAQC_Assets {
 
 	/**
 	 * Loads script and style on product, cart and checkout pages.
+	 *
+	 * The price per m² can appear in any product list, so with it the style loads everywhere.
 	 */
 	public static function enqueue(): void {
 		if ( ! function_exists( 'is_product' ) ) {
 			return;
 		}
 
-		$needs_style  = is_product() || is_cart() || is_checkout();
+		$needs_style  = is_product() || is_cart() || is_checkout() || CAQC_Settings::show_unit_price();
 		$needs_script = is_product();
 
 		if ( ! $needs_style ) {

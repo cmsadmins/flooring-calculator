@@ -2,7 +2,7 @@
 /**
  * Plugin Name:          Flooring Calculator for WooCommerce
  * Description:          Converts between area, length and sales unit on WooCommerce product pages and shows the total price instantly. For flooring, underlay, adhesives, skirting boards, panels and profiles.
- * Version:              1.0.7
+ * Version:              1.0.8
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -13,7 +13,7 @@
  * Text Domain:          flooring-calculator
  * Domain Path:          /languages
  * WC requires at least: 8.0
- * WC tested up to:      11.2
+ * WC tested up to:      11.4
  *
  * Copyright (C) 2026 Patrick Schlesinger <flooring-calculator@cms-admins.de>
  *
@@ -32,7 +32,7 @@ declare( strict_types = 1 );
 
 defined( 'ABSPATH' ) || exit;
 
-defined( 'CAQC_VERSION' ) || define( 'CAQC_VERSION', '1.0.7' );
+defined( 'CAQC_VERSION' ) || define( 'CAQC_VERSION', '1.0.8' );
 defined( 'CAQC_PLUGIN_FILE' ) || define( 'CAQC_PLUGIN_FILE', __FILE__ );
 defined( 'CAQC_PLUGIN_DIR' ) || define( 'CAQC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 defined( 'CAQC_PLUGIN_URL' ) || define( 'CAQC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Flooring Calculator for WooCommerce 1.0.7\n"
+"Project-Id-Version: Flooring Calculator for WooCommerce 1.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flooring-calculator\n"
 "Last-Translator: Patrick Schlesinger <ps@cms-admins.de>\n"
 "Language-Team: es_ES\n"
@@ -13,12 +13,12 @@ msgstr ""
 "X-Domain: flooring-calculator\n"
 
 #. Plugin Name of the plugin
-#: flooring-calculator.php
+#: flooring-calculator.php:3
 msgid "Flooring Calculator for WooCommerce"
 msgstr "Calculadora de suelos para WooCommerce"
 
 #. Description of the plugin
-#: flooring-calculator.php
+#: flooring-calculator.php:4
 msgid ""
 "Converts between area, length and sales unit on WooCommerce product pages "
 "and shows the total price instantly. For flooring, underlay, adhesives, "
@@ -29,12 +29,12 @@ msgstr ""
 "base aislante, adhesivos, rodapiés, paneles y perfiles."
 
 #. Author of the plugin
-#: flooring-calculator.php
+#: flooring-calculator.php:9
 msgid "Patrick Schlesinger"
 msgstr "Patrick Schlesinger"
 
 #. Author URI of the plugin
-#: flooring-calculator.php
+#: flooring-calculator.php:10
 msgid "https://www.cms-admins.de/"
 msgstr "https://www.cms-admins.de/"
 
@@ -187,119 +187,119 @@ msgstr ""
 "Tamaño contenido en una unidad de esta variación, por ejemplo 1,63 para un "
 "panel de 1,63 m²."
 
-#: includes/class-caqc-render.php:145
+#: includes/class-caqc-render.php:146
 msgid "Decrease amount"
 msgstr "Reducir cantidad"
 
-#: includes/class-caqc-render.php:153
+#: includes/class-caqc-render.php:154
 msgid "Increase amount"
 msgstr "Aumentar cantidad"
 
 #. translators: %s: waste percentage, e.g. "10".
-#: includes/class-caqc-render.php:186
+#: includes/class-caqc-render.php:187
 #, php-format
 msgid "Add %s%% for waste"
 msgstr "Añadir un %s%% de merma"
 
-#: includes/class-caqc-render.php:204 includes/class-caqc-types.php:83
+#: includes/class-caqc-render.php:205 includes/class-caqc-types.php:83
 #: includes/class-caqc-types.php:102 includes/class-caqc-types.php:140
 #: includes/class-caqc-types.php:160
 msgid "Calculate from room dimensions"
 msgstr "Calcular a partir de las medidas de la estancia"
 
-#: includes/class-caqc-render.php:213
+#: includes/class-caqc-render.php:219
 msgid "Room length"
 msgstr "Largo de la estancia"
 
-#: includes/class-caqc-render.php:214 includes/class-caqc-render.php:220
+#: includes/class-caqc-render.php:220 includes/class-caqc-render.php:226
 #: includes/class-caqc-types.php:127 includes/class-caqc-types.php:131
 #: includes/class-caqc-types.php:148 includes/class-caqc-types.php:151
 msgid "m"
 msgstr "m"
 
-#: includes/class-caqc-render.php:219
+#: includes/class-caqc-render.php:225
 msgid "Room width"
 msgstr "Ancho de la estancia"
 
-#: includes/class-caqc-render.php:225
+#: includes/class-caqc-render.php:243
 msgid "Apply"
 msgstr "Aplicar"
 
-#: includes/class-caqc-render.php:243
+#: includes/class-caqc-render.php:280
 msgid "Total price"
 msgstr "Precio total"
 
-#: includes/class-caqc-render.php:245
+#: includes/class-caqc-render.php:269
 msgid "incl. VAT"
 msgstr "IVA incl."
 
 #. translators: 1: sales unit, e.g. "pack", 2: size of one unit, 3: size unit,
 #. e.g. "m²".
-#: includes/class-caqc-render.php:282
+#: includes/class-caqc-render.php:321
 #, php-format
 msgid "1 %1$s = %2$s %3$s"
 msgstr "1 %1$s = %2$s %3$s"
 
 #. translators: 1: length of one piece, 2: length unit, e.g. "m".
-#: includes/class-caqc-render.php:284
+#: includes/class-caqc-render.php:323
 #, php-format
 msgid "Sold by the meter. Length per piece approx. %1$s %2$s."
 msgstr "Se vende por metros. Longitud por pieza aprox. %1$s %2$s."
 
-#: includes/class-caqc-render.php:285
+#: includes/class-caqc-render.php:324
 msgid "Please select a product variation first."
 msgstr "Selecciona primero una variación del producto."
 
 #. translators: 1: maximum quantity, 2: sales unit, e.g. "packs".
-#: includes/class-caqc-render.php:287
+#: includes/class-caqc-render.php:326
 #, php-format
 msgid "More than %1$s %2$s are currently not available."
 msgstr "Actualmente no hay disponibles más de %1$s %2$s."
 
 #. translators: 1: minimum quantity, 2: sales unit, e.g. "rolls".
-#: includes/class-caqc-render.php:289
+#: includes/class-caqc-render.php:328
 #, php-format
 msgid "Minimum order: %1$s %2$s."
 msgstr "Pedido mínimo: %1$s %2$s."
 
 #. translators: 1: calculated area or length, 2: unit, e.g. "m²".
-#: includes/class-caqc-render.php:291
+#: includes/class-caqc-render.php:330
 #, php-format
 msgid "Required: %1$s %2$s"
 msgstr "Necesario: %1$s %2$s"
 
 #. translators: %1$s: adhesive weight.
-#: includes/class-caqc-render.php:293
+#: includes/class-caqc-render.php:337
 #, php-format
 msgid "Required: %1$s kg"
 msgstr "Necesario: %1$s kg"
 
 #. translators: 1: waste percentage, 2: area incl. waste, 3: unit, 4:
 #. quantity, 5: sales unit.
-#: includes/class-caqc-render.php:295
+#: includes/class-caqc-render.php:339
 #, php-format
 msgid "incl. %1$s%% waste: %2$s %3$s, %4$s %5$s"
 msgstr "con un %1$s%% de merma: %2$s %3$s, %4$s %5$s"
 
 #. translators: 1: regular total price, 2: amount saved.
-#: includes/class-caqc-render.php:297
+#: includes/class-caqc-render.php:341
 #, php-format
 msgid "instead of %1$s, you save %2$s"
 msgstr "en lugar de %1$s, ahorras %2$s"
 
-#: includes/class-caqc-settings.php:46 includes/class-caqc-settings.php:82
+#: includes/class-caqc-settings.php:47 includes/class-caqc-settings.php:83
 msgid "Flooring calculator"
 msgstr "Calculadora de suelos"
 
-#: includes/class-caqc-settings.php:62
+#: includes/class-caqc-settings.php:63
 msgid "Settings"
 msgstr "Ajustes"
 
-#: includes/class-caqc-settings.php:88
+#: includes/class-caqc-settings.php:89
 msgid "Waste for area products (%)"
 msgstr "Merma para productos por superficie (%)"
 
-#: includes/class-caqc-settings.php:89
+#: includes/class-caqc-settings.php:90
 msgid ""
 "Default the customer can add with a checkbox. Products can set their own "
 "value."
@@ -307,15 +307,15 @@ msgstr ""
 "Valor predeterminado que el cliente puede añadir con una casilla. Cada "
 "producto puede definir el suyo."
 
-#: includes/class-caqc-settings.php:99
+#: includes/class-caqc-settings.php:100
 msgid "Applies to packs, rolls and panels. 0 hides the checkbox."
 msgstr "Se aplica a paquetes, rollos y paneles. Con 0 se oculta la casilla."
 
-#: includes/class-caqc-settings.php:102
+#: includes/class-caqc-settings.php:103
 msgid "Waste for skirting and length products (%)"
 msgstr "Merma para rodapiés y productos por longitud (%)"
 
-#: includes/class-caqc-settings.php:103
+#: includes/class-caqc-settings.php:104
 msgid ""
 "Default for skirting boards and goods sold by the meter. Products can set "
 "their own value."
@@ -323,31 +323,31 @@ msgstr ""
 "Valor predeterminado para rodapiés y artículos que se venden por metros. "
 "Cada producto puede definir el suyo."
 
-#: includes/class-caqc-settings.php:113
+#: includes/class-caqc-settings.php:114
 msgid "Applies to meters / pieces and meters. 0 hides the checkbox."
 msgstr "Se aplica a metros / piezas y a metros. Con 0 se oculta la casilla."
 
-#: includes/class-caqc-settings.php:116
+#: includes/class-caqc-settings.php:117
 msgid "Show total price"
 msgstr "Mostrar el precio total"
 
-#: includes/class-caqc-settings.php:117
+#: includes/class-caqc-settings.php:118
 msgid "Show a running total below the calculator"
 msgstr "Mostrar un total actualizado bajo la calculadora"
 
-#: includes/class-caqc-settings.php:121
+#: includes/class-caqc-settings.php:122
 msgid "Turn off if your theme already shows a running total."
 msgstr "Desactívalo si tu tema ya muestra un total actualizado."
 
-#: includes/class-caqc-settings.php:124
+#: includes/class-caqc-settings.php:133
 msgid "Convert stock display"
 msgstr "Convertir la visualización del stock"
 
-#: includes/class-caqc-settings.php:125
+#: includes/class-caqc-settings.php:134
 msgid "Show stock in the product's measure instead of units"
 msgstr "Mostrar el stock en la medida del producto en lugar de en unidades"
 
-#: includes/class-caqc-settings.php:129
+#: includes/class-caqc-settings.php:138
 msgid ""
 "\"534 in stock\" becomes \"534.06 m² in stock\". Only affects area based "
 "quantity types."
@@ -355,11 +355,11 @@ msgstr ""
 "«534 en stock» pasa a ser «534,06 m² en stock». Solo afecta a los tipos de "
 "cantidad basados en superficie."
 
-#: includes/class-caqc-settings.php:132
+#: includes/class-caqc-settings.php:141
 msgid "Note for goods sold by the meter"
 msgstr "Nota para artículos que se venden por metros"
 
-#: includes/class-caqc-settings.php:133
+#: includes/class-caqc-settings.php:142
 msgid ""
 "Fixed text below the quantity field for the type Meters. Leave empty to show"
 " the product's piece length instead."
@@ -367,15 +367,15 @@ msgstr ""
 "Texto fijo bajo el campo de cantidad para el tipo Metros. Déjalo vacío para "
 "mostrar en su lugar la longitud por pieza del producto."
 
-#: includes/class-caqc-settings.php:137
+#: includes/class-caqc-settings.php:146
 msgid "Sold by the meter. Length per piece approx. 2.40 to 2.70 meters."
 msgstr "Se vende por metros. Longitud por pieza aprox. de 2,40 a 2,70 metros."
 
-#: includes/class-caqc-settings.php:141
+#: includes/class-caqc-settings.php:150
 msgid "Available quantity types"
 msgstr "Tipos de cantidad disponibles"
 
-#: includes/class-caqc-settings.php:142
+#: includes/class-caqc-settings.php:151
 msgid ""
 "Only the selected types appear in the product dropdown. Values already set "
 "are kept."
@@ -383,7 +383,7 @@ msgstr ""
 "Solo los tipos seleccionados aparecen en el desplegable del producto. Los "
 "valores ya establecidos se conservan."
 
-#: includes/class-caqc-settings.php:163
+#: includes/class-caqc-settings.php:172
 msgid ""
 "The calculator appears on a product page once a quantity type is selected "
 "and a size per unit is entered under Product data, General."
@@ -392,12 +392,12 @@ msgstr ""
 " de cantidad y se introduce un tamaño por unidad en Datos del producto, "
 "General."
 
-#: includes/class-caqc-settings.php:171
+#: includes/class-caqc-settings.php:180
 msgid "Data from a previous solution found."
 msgstr "Se han encontrado datos de una solución anterior."
 
 #. translators: %d: number of meta keys.
-#: includes/class-caqc-settings.php:175
+#: includes/class-caqc-settings.php:184
 #, php-format
 msgid ""
 "%d field still uses an old name. The plugin takes it over on the next "
@@ -588,3 +588,63 @@ msgstr "Piezas (predeterminado)"
 #: includes/class-caqc-types.php:154
 msgid "Length"
 msgstr "Longitud"
+
+#. translators: %s: number of the room.
+#: includes/class-caqc-render.php:214 includes/class-caqc-render.php:332
+#, php-format
+msgid "Room %s"
+msgstr "Estancia %s"
+
+#: includes/class-caqc-render.php:231
+msgid "Remove"
+msgstr "Quitar"
+
+#: includes/class-caqc-render.php:239
+msgid "Add room"
+msgstr "Añadir estancia"
+
+#: includes/class-caqc-render.php:270
+msgid "excl. VAT"
+msgstr "IVA no incl."
+
+#. translators: %s: number of the room.
+#: includes/class-caqc-render.php:334
+#, php-format
+msgid "Remove room %s"
+msgstr "Quitar estancia %s"
+
+#: includes/class-caqc-render.php:335
+msgid "Please enter length and width for every room."
+msgstr "Introduce el largo y el ancho de cada estancia."
+
+#. translators: 1: price, 2: unit of measure, e.g. "m²".
+#: includes/class-caqc-render.php:456
+#, php-format
+msgid "%1$s / %2$s"
+msgstr "%1$s / %2$s"
+
+#. translators: %s: lowest price per unit of measure, e.g. "16.95 € / m²".
+#: includes/class-caqc-render.php:463
+#, php-format
+msgid "from %s"
+msgstr "desde %s"
+
+#: includes/class-caqc-settings.php:125
+msgid "Show price per m², m or kg"
+msgstr "Mostrar el precio por m², m o kg"
+
+#: includes/class-caqc-settings.php:126
+msgid ""
+"Show the price per unit of measure in product lists and on the product page"
+msgstr ""
+"Mostrar el precio por unidad de medida en los listados de productos y en la "
+"página del producto"
+
+#: includes/class-caqc-settings.php:130
+msgid ""
+"Calculated from price and size per unit, for example \"16.95 € / m²\". Leave"
+" off if your theme or another plugin already shows a unit price."
+msgstr ""
+"Se calcula a partir del precio y del tamaño por unidad, por ejemplo «16,95 €"
+" / m²». Déjalo desactivado si tu tema u otro plugin ya muestra un precio por"
+" unidad de medida."

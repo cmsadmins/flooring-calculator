@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Flooring Calculator for WooCommerce readme 1.0.7\n"
+"Project-Id-Version: Flooring Calculator for WooCommerce readme 1.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flooring-calculator\n"
 "Last-Translator: Patrick Schlesinger <ps@cms-admins.de>\n"
 "Language-Team: nl_BE\n"
@@ -1010,3 +1010,12 @@ msgid ""
 msgstr ""
 "Producten per meter: winkelwagen, bestelling, e-mails en facturen tonen de "
 "bestelde lengte, bijvoorbeeld \"Lengte: 6,00 m\"."
+
+#. Found in changelog list item.
+msgid ""
+"Variable products: the calculator, total price box and add to cart button "
+"line up when a product sample plugin adds margins to the variation form."
+msgstr ""
+"Variabele producten: de calculator, het vak met de totaalprijs en de "
+"winkelwagenknop staan op één lijn wanneer een plugin voor productstalen "
+"marges toevoegt aan het variatieformulier."

@@ -14,6 +14,7 @@ foreach ( array(
 	'caqc_waste_percent_length',
 	'caqc_enabled_types',
 	'caqc_show_total',
+	'caqc_show_unit_price',
 	'caqc_stock_in_size',
 	'caqc_length_hint',
 	'caqc_migration_done',

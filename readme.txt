@@ -2,9 +2,9 @@
 Contributors: contexlabs
 Tags: woocommerce, flooring, square meter calculator, area calculator, coverage calculator
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,7 +68,9 @@ Each product gets one quantity type. The type decides which fields the customer 
 * Hint below the quantity field, for example "1 pack = 1.74 m²" or the required adhesive weight "Required: 50 kg"
 * Waste checkbox, for example "Add 10% for waste", with a line showing the area and packs including waste
 * Room calculator: length × width for floors and panels, perimeter for skirting boards, area for adhesives
-* Live total price including tax; on sale items also the regular total and the saving
+* Several rooms: add a row per room, the calculator sums up the areas or perimeters
+* Live total price with or without tax, as set in WooCommerce; on sale items also the regular total and the saving
+* Price per m², m or kg in product lists and on the product page, for example "16.95 € / m²" (optional)
 * Notices when a minimum quantity applies or when stock is lower than the requested amount
 * Variable products: each variation can have its own size per unit, the calculator switches with the selection
 * Price suffix per unit on variations, for example "29.50 € / pack"
@@ -91,7 +93,7 @@ Each product gets one quantity type. The type decides which fields the customer 
 * Waste percentage per product, for example 15 % for herringbone and 5 % for click vinyl, with shop defaults for area products and for skirting boards
 * Product list column showing type and size, plus a filter "Size per unit missing" to find incomplete products
 * Quick edit and bulk edit for quantity type, size per unit and waste, for hundreds of products at once
-* Settings: waste defaults, total price on or off, stock display, note for goods sold by the meter, available quantity types
+* Settings: waste defaults, total price on or off, price per m², stock display, note for goods sold by the meter, available quantity types
 * Existing custom fields from a previous solution can be migrated once with a filter
 * Uninstalling removes only the plugin's settings, product data stays
 
@@ -100,7 +102,7 @@ Each product gets one quantity type. The type decides which fields the customer 
 * Filters `caqc_types` (own quantity types), `caqc_waste_percent` (waste per product or group), `caqc_stock_in_size` (stock display) and `caqc_migration_map` (migration of old meta keys)
 * No template overrides: the calculator uses the standard add to cart hooks
 * Compatible with High-Performance Order Storage (HPOS) and the cart and checkout blocks
-* PHP 7.4 to 8.5, WordPress 6.5 or later, WooCommerce 8.0 or later
+* PHP 7.4 to 8.6, WordPress 6.5 or later, WooCommerce 8.0 or later
 * Translation ready, German included (formal and informal)
 
 = Works with your theme =
@@ -145,6 +147,14 @@ Keep the price per pack and let the customer enter square meters. Set the produc
 = How many packs do I need for my room? =
 
 Packs = room area ÷ m² per pack, rounded up to the next whole pack. With waste: room area × (1 + waste percentage) ÷ m² per pack, rounded up. The plugin does this live on the product page, including a room calculator for length × width.
+
+= Can customers calculate several rooms at once? =
+
+Yes. Open the room calculator, enter the first room and click "Add room" for each further one. The plugin adds up the areas, or the perimeters for skirting boards, and fills in the quantity.
+
+= Can I show the price per square meter in WooCommerce? =
+
+Yes. Turn on "Show price per m², m or kg" in the settings. The plugin divides the product price by the size per unit and shows the result next to the pack price, in product lists and on the product page. It is off by default, so it does not appear twice if your theme or another plugin already shows a unit price.
 
 = How much waste should I add for flooring? =
 
@@ -210,6 +220,14 @@ The plugin removes its own settings only. Sizes, waste values and quantity types
 
 == Changelog ==
 
+= 1.0.8 =
+* Room calculator: customers can add several rooms, areas and perimeters are summed up.
+* New setting: price per m², m or kg in product lists and on the product page (off by default).
+* Fix: amounts of 1,000 and more were read wrongly once the field showed a thousands separator.
+* Fix: total price and tax note follow the WooCommerce tax settings, "incl. VAT" no longer shows in shops without tax or with net prices.
+* Fix: areas keep their decimals in shops that show prices without decimals.
+* Tested with WordPress 7.2, WooCommerce 11.4 and PHP 8.6.
+
 = 1.0.7 =
 * Variable products: the calculator, total price box and add to cart button line up when a product sample plugin adds margins to the variation form.
 
@@ -244,6 +262,9 @@ The plugin removes its own settings only. Sizes, waste values and quantity types
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.0.8 =
+Several rooms, optional price per m², and fixes for amounts of 1,000 and more and for the tax note.
 
 = 1.0.7 =
 Layout fix: calculator and total price box aligned on variable products.

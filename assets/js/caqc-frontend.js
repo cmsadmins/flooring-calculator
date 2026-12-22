@@ -163,6 +163,40 @@
 	};
 
 	/**
+	 * Formats an area, length or weight: the shop's separators, but always two decimals.
+	 *
+	 * A shop without price decimals would otherwise turn 37.5 m² into 38 m².
+	 *
+	 * @param {number} value Value.
+	 * @return {string} Formatted number.
+	 */
+	Calculator.prototype.formatAmount = function ( value ) {
+		var format = this.data.priceFormat || {};
+
+		return math.formatNumber( value, {
+			decimals: 2,
+			decimalSeparator: format.decimalSeparator,
+			thousandSeparator: format.thousandSeparator,
+		} );
+	};
+
+	/**
+	 * Selects a field on focus, otherwise typing appends: 1,74 becomes 1,7437,5.
+	 *
+	 * @param {HTMLInputElement} input Field.
+	 */
+	Calculator.prototype.selectOnFocus = function ( input ) {
+		input.addEventListener( 'focus', function () {
+			// Deferred because touch devices place the cursor after the focus event.
+			setTimeout( function () {
+				if ( document.activeElement === input ) {
+					input.select();
+				}
+			}, 0 );
+		} );
+	};
+
+	/**
 	 * Attaches all events.
 	 */
 	Calculator.prototype.bind = function () {
@@ -178,17 +212,7 @@
 			} );
 		}
 
-		// Select on focus, otherwise typing appends: 1,74 becomes 1,7437,5.
-		Array.prototype.forEach.call( this.root.querySelectorAll( '[data-caqc-amount], [data-caqc-room] input' ), function ( input ) {
-			input.addEventListener( 'focus', function () {
-				// Deferred because touch devices place the cursor after the focus event.
-				setTimeout( function () {
-					if ( document.activeElement === input ) {
-						input.select();
-					}
-				}, 0 );
-			} );
-		} );
+		Array.prototype.forEach.call( this.root.querySelectorAll( '[data-caqc-amount], [data-caqc-room] input' ), this.selectOnFocus );
 
 		Array.prototype.forEach.call( this.root.querySelectorAll( '[data-caqc-step]' ), function ( button ) {
 			button.addEventListener( 'click', function () {
@@ -218,7 +242,7 @@
 			this.wasteEl.addEventListener( 'change', function () {
 				// Without an amount field the checkbox belongs to the room calculator.
 				if ( ! self.amountEl ) {
-					self.applyRoom();
+					self.applyRoom( true );
 
 					return;
 				}
@@ -234,6 +258,14 @@
 			if ( apply ) {
 				apply.addEventListener( 'click', function () {
 					self.applyRoom();
+				} );
+			}
+
+			var add = this.roomEl.querySelector( '[data-caqc-room-add]' );
+
+			if ( add ) {
+				add.addEventListener( 'click', function () {
+					self.addRoom();
 				} );
 			}
 		}
@@ -345,7 +377,7 @@
 		return this.data.i18n.wasteResult
 			.replace( '%%', '%' )
 			.replace( '%1$s', math.formatNumber( percent, { decimals: percent % 1 ? 1 : 0, decimalSeparator: format.decimalSeparator, thousandSeparator: format.thousandSeparator } ) )
-			.replace( '%2$s', math.formatNumber( gross, format ) )
+			.replace( '%2$s', this.formatAmount( gross ) )
 			.replace( '%3$s', unit || '' )
 			.replace( '%4$s', math.formatNumber( quantity, whole ) )
 			.replace( '%5$s', quantity > 1 ? this.data.unitMany : this.data.unitOne );
@@ -436,7 +468,7 @@
 			}
 
 			if ( null !== amount ) {
-				this.amountEl.value = math.formatNumber( amount, this.data.priceFormat );
+				this.amountEl.value = this.formatAmount( amount );
 
 				this.renderNote( '' );
 			}
@@ -470,7 +502,7 @@
 			next = step;
 		}
 
-		this.amountEl.value = math.formatNumber( next, this.data.priceFormat );
+		this.amountEl.value = this.formatAmount( next );
 		this.syncFromAmount();
 	};
 
@@ -485,30 +517,95 @@
 		var amount = math.parseNumber( this.amountEl.value );
 
 		if ( isFinite( amount ) && amount > 0 ) {
-			this.amountEl.value = math.formatNumber( amount, this.data.priceFormat );
+			this.amountEl.value = this.formatAmount( amount );
 		}
 	};
 
 	/**
-	 * Copies the room calculator result into the main field.
+	 * All room rows.
+	 *
+	 * @return {HTMLElement[]} Rows.
 	 */
-	Calculator.prototype.applyRoom = function () {
+	Calculator.prototype.roomRows = function () {
+		return Array.prototype.slice.call( this.roomEl.querySelectorAll( '[data-caqc-room-row]' ) );
+	};
+
+	/**
+	 * Adds an empty room row and moves the focus there.
+	 */
+	Calculator.prototype.addRoom = function () {
+		var self   = this;
+		var rows   = this.roomRows();
+		var row    = rows[ 0 ].cloneNode( true );
+		var remove = row.querySelector( '[data-caqc-room-remove]' );
+
+		Array.prototype.forEach.call( row.querySelectorAll( 'input' ), function ( input ) {
+			input.value = '';
+			self.selectOnFocus( input );
+		} );
+
+		remove.hidden = false;
+		remove.addEventListener( 'click', function () {
+			self.removeRoom( row );
+		} );
+
+		rows[ rows.length - 1 ].insertAdjacentElement( 'afterend', row );
+		this.labelRooms();
+		row.querySelector( 'input' ).focus();
+	};
+
+	/**
+	 * Removes a room row; a result already shown is calculated again.
+	 *
+	 * @param {HTMLElement} row Row.
+	 */
+	Calculator.prototype.removeRoom = function ( row ) {
+		var resultEl = this.roomEl.querySelector( '[data-caqc-room-result]' );
+
+		row.parentNode.removeChild( row );
+		this.labelRooms();
+		this.roomEl.querySelector( '[data-caqc-room-add]' ).focus();
+
+		if ( resultEl && resultEl.textContent ) {
+			this.applyRoom();
+		}
+	};
+
+	/**
+	 * Numbers the rooms for screen readers.
+	 */
+	Calculator.prototype.labelRooms = function () {
+		var i18n = this.data.i18n || {};
+
+		this.roomRows().forEach( function ( row, index ) {
+			row.setAttribute( 'aria-label', ( i18n.roomNumber || '' ).replace( '%s', index + 1 ) );
+			row.querySelector( '[data-caqc-room-remove]' ).setAttribute( 'aria-label', ( i18n.roomRemove || '' ).replace( '%s', index + 1 ) );
+		} );
+	};
+
+	/**
+	 * Copies the room calculator result into the main field.
+	 *
+	 * @param {boolean} quiet No message if a room is incomplete.
+	 */
+	Calculator.prototype.applyRoom = function ( quiet ) {
 		if ( ! this.roomEl ) {
 			return;
 		}
 
-		var lengthEl = this.roomEl.querySelector( '[data-caqc-room-length]' );
-		var widthEl  = this.roomEl.querySelector( '[data-caqc-room-width]' );
 		var resultEl = this.roomEl.querySelector( '[data-caqc-room-result]' );
 		var mode     = this.roomEl.getAttribute( 'data-caqc-room' );
 
-		var length = math.parseNumber( lengthEl ? lengthEl.value : '' );
-		var width  = math.parseNumber( widthEl ? widthEl.value : '' );
-		var value  = 'perimeter' === mode ? math.perimeter( length, width ) : math.roomArea( length, width );
+		var value = math.roomsTotal( this.roomRows().map( function ( row ) {
+			return {
+				length: math.parseNumber( row.querySelector( '[data-caqc-room-length]' ).value ),
+				width: math.parseNumber( row.querySelector( '[data-caqc-room-width]' ).value ),
+			};
+		} ), mode );
 
 		if ( null === value ) {
 			if ( resultEl ) {
-				resultEl.textContent = '';
+				resultEl.textContent = ! quiet && this.data.i18n ? this.data.i18n.roomIncomplete : '';
 			}
 
 			if ( ! this.amountEl && this.wasteOut ) {
@@ -519,7 +616,7 @@
 		}
 
 		if ( this.amountEl ) {
-			this.amountEl.value = math.formatNumber( value, this.data.priceFormat );
+			this.amountEl.value = this.formatAmount( value );
 			this.syncFromAmount();
 		} else if ( this.qtyEl ) {
 			// Meter type without an area field: straight into the quantity, with waste if ticked.
@@ -532,7 +629,7 @@
 
 		if ( resultEl && this.data.i18n ) {
 			resultEl.textContent = this.data.i18n.roomResult
-				.replace( '%1$s', math.formatNumber( value, this.data.priceFormat ) )
+				.replace( '%1$s', this.formatAmount( value ) )
 				.replace( '%2$s', this.data.inputUnit || this.data.sizeUnit || '' );
 		}
 	};
@@ -697,7 +794,7 @@
 			}
 
 			this.hintEl.textContent = this.data.i18n.soldByLength
-				.replace( '%1$s', math.formatNumber( this.size, this.data.priceFormat ) )
+				.replace( '%1$s', this.formatAmount( this.size ) )
 				.replace( '%2$s', this.data.sizeUnit || '' );
 
 			return;
@@ -705,7 +802,7 @@
 
 		this.hintEl.textContent = this.data.i18n.pieceEquals
 			.replace( '%1$s', this.data.unitOne || '' )
-			.replace( '%2$s', math.formatNumber( this.size, this.data.priceFormat ) )
+			.replace( '%2$s', this.formatAmount( this.size ) )
 			.replace( '%3$s', this.data.sizeUnit || '' );
 	};
 
@@ -725,7 +822,7 @@
 			return '';
 		}
 
-		return this.data.i18n.glueWeight.replace( '%1$s', math.formatNumber( weight, this.data.priceFormat ) );
+		return this.data.i18n.glueWeight.replace( '%1$s', this.formatAmount( weight ) );
 	};
 
 	/**

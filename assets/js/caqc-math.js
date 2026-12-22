@@ -8,7 +8,10 @@
 	var EPS = 1e-9;
 
 	/**
-	 * Reads a number from user input, accepting comma or dot and ignoring spaces.
+	 * Reads a number from user input, with comma or dot as decimal separator.
+	 *
+	 * With both in use, or one of them repeated, the others group thousands: 1.234,56 and 1,234.56.
+	 * A single separator is always the decimal one, so 1.234 stays below two.
 	 *
 	 * @param {string|number} value Input.
 	 * @return {number} Number, or NaN if unreadable.
@@ -22,7 +25,16 @@
 			return NaN;
 		}
 
-		var cleaned = value.replace( /\s/g, '' ).replace( ',', '.' );
+		// Swiss shops group thousands with an apostrophe.
+		var cleaned = value.replace( /[\s'\u2019]/g, '' );
+		var last    = Math.max( cleaned.lastIndexOf( ',' ), cleaned.lastIndexOf( '.' ) );
+
+		if ( last >= 0 ) {
+			var whole    = cleaned.slice( 0, last );
+			var grouping = whole.indexOf( cleaned.charAt( last ) ) >= 0;
+
+			cleaned = whole.replace( /[.,]/g, '' ) + ( grouping ? '' : '.' ) + cleaned.slice( last + 1 );
+		}
 
 		if ( '' === cleaned ) {
 			return NaN;
@@ -225,6 +237,35 @@
 	}
 
 	/**
+	 * Area or perimeter of several rooms; empty rows are skipped.
+	 *
+	 * @param {Array<{length: number, width: number}>} rooms Rooms, NaN for an empty field.
+	 * @param {string} mode 'perimeter' or 'area'.
+	 * @return {number|null} Sum to two decimal places, or null if there is no room or one is incomplete.
+	 */
+	function roomsTotal( rooms, mode ) {
+		var sum = 0;
+
+		for ( var i = 0; i < rooms.length; i++ ) {
+			if ( isNaN( rooms[ i ].length ) && isNaN( rooms[ i ].width ) ) {
+				continue;
+			}
+
+			var value = 'perimeter' === mode
+				? perimeter( rooms[ i ].length, rooms[ i ].width )
+				: roomArea( rooms[ i ].length, rooms[ i ].width );
+
+			if ( null === value ) {
+				return null;
+			}
+
+			sum += value;
+		}
+
+		return sum > 0 ? round2( sum ) : null;
+	}
+
+	/**
 	 * Total price.
 	 *
 	 * @param {number} quantity  Quantity.
@@ -291,6 +332,7 @@
 		glueWeight: glueWeight,
 		perimeter: perimeter,
 		roomArea: roomArea,
+		roomsTotal: roomsTotal,
 		total: total,
 		formatNumber: formatNumber,
 		formatPrice: formatPrice,

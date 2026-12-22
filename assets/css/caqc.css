@@ -300,9 +300,21 @@
 	gap: 12px;
 }
 
+/* Further rooms and the buttons below the rows. */
+.caqc-room-inputs + .caqc-room-inputs,
+.caqc-room-actions {
+	margin-top: 12px;
+}
+
+.caqc-room-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
 .caqc .caqc-room-label {
 	display: flex;
-	flex: 0 1 150px;
+	flex: 0 1 130px;
 	flex-direction: column;
 	gap: 6px;
 	min-width: 0;
@@ -347,7 +359,7 @@
 	color: var(--caqc-muted);
 }
 
-.caqc .caqc-room-apply {
+.caqc .caqc-room-button {
 	min-height: 46px;
 	margin: 0;
 	padding: 0 20px;
@@ -359,10 +371,29 @@
 	cursor: pointer;
 }
 
-.caqc .caqc-room-apply:hover,
-.caqc .caqc-room-apply:focus {
+.caqc .caqc-room-button:hover,
+.caqc .caqc-room-button:focus {
 	background: var(--caqc-hover);
 	color: inherit;
+}
+
+.caqc .caqc-room-button:focus-visible {
+	outline: 2px solid var(--caqc-accent);
+	outline-offset: 2px;
+}
+
+/* Less weight than the two main buttons, still a full touch target. */
+.caqc .caqc-room-remove {
+	padding: 0 4px;
+	border-color: transparent;
+	font-size: 0.9em;
+	font-weight: 400;
+	text-decoration: underline;
+}
+
+/* Themes set display on buttons, which would override the hidden attribute. */
+.caqc .caqc-room-remove[hidden] {
+	display: none;
 }
 
 .caqc-room-result {
@@ -462,6 +493,13 @@ form.cart .caqc-footer.caqc-footer.caqc-footer.caqc-footer {
 	font-size: 0.8em;
 }
 
+.caqc-unit-price {
+	display: block;
+	color: var(--caqc-muted, inherit);
+	font-size: 0.8em;
+	font-weight: 400;
+}
+
 /* Without a selected variation the size is not known yet. */
 .caqc--no-variation .caqc-field--amount {
 	opacity: 0.55;
@@ -522,8 +560,9 @@ form.cart .caqc-footer.caqc-footer.caqc-footer.caqc-footer {
 		flex: 1 1 calc(50% - 6px);
 	}
 
-	.caqc .caqc-room-apply {
-		flex: 1 1 100%;
+	.caqc .caqc-room-actions .caqc-room-button {
+		flex: 1 1 calc(50% - 6px);
+		padding: 0 8px;
 	}
 
 	.caqc-footer .single_add_to_cart_button,

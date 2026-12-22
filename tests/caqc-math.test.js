@@ -25,6 +25,30 @@ check( 'Comma and dot are read the same', function () {
 	assert.ok( isNaN( m.parseNumber( null ) ) );
 } );
 
+check( 'Thousands separators are not read as decimals', function () {
+	assert.strictEqual( m.parseNumber( '1.234,56' ), 1234.56 );
+	assert.strictEqual( m.parseNumber( '1,234.56' ), 1234.56 );
+	assert.strictEqual( m.parseNumber( '1 234,56' ), 1234.56 );
+	assert.strictEqual( m.parseNumber( "1'234.56" ), 1234.56 );
+	assert.strictEqual( m.parseNumber( '1.234.567' ), 1234567 );
+	assert.strictEqual( m.parseNumber( '1.234.567,8' ), 1234567.8 );
+	// A single separator stays the decimal one.
+	assert.strictEqual( m.parseNumber( '1.234' ), 1.234 );
+	assert.strictEqual( m.parseNumber( '12,' ), 12 );
+	assert.strictEqual( m.parseNumber( ',5' ), 0.5 );
+	assert.strictEqual( m.parseNumber( '-5,5' ), -5.5 );
+	assert.ok( isNaN( m.parseNumber( ',' ) ) );
+} );
+
+check( 'What formatNumber writes, parseNumber reads', function () {
+	[ [ ',', '.' ], [ '.', ',' ], [ ',', ' ' ], [ '.', '\u2019' ], [ ',', '' ] ].forEach( function ( pair ) {
+		[ 0.5, 37.5, 1234.5, 1234567.89 ].forEach( function ( value ) {
+			var text = m.formatNumber( value, { decimals: 2, decimalSeparator: pair[ 0 ], thousandSeparator: pair[ 1 ] } );
+			assert.strictEqual( m.parseNumber( text ), value, text );
+		} );
+	} );
+} );
+
 check( '50 m² at 0.36 m² per pack yields 139 packs', function () {
 	assert.strictEqual( m.quantityFromAmount( 50, 0.36, false ), 139 );
 } );
@@ -134,6 +158,19 @@ check( 'Room area for panels', function () {
 	assert.strictEqual( m.roomArea( 5, 4 ), 20 );
 	assert.strictEqual( m.roomArea( 2.6, 0.625 ), 1.63 );
 	assert.strictEqual( m.roomArea( 5, 0 ), null );
+} );
+
+check( 'Several rooms add up', function () {
+	var empty = { length: NaN, width: NaN };
+	var rooms = [ { length: 5, width: 4 }, { length: 3.5, width: 2.25 } ];
+
+	assert.strictEqual( m.roomsTotal( rooms, 'area' ), 27.88 );
+	assert.strictEqual( m.roomsTotal( rooms, 'perimeter' ), 29.5 );
+	assert.strictEqual( m.roomsTotal( [ rooms[ 0 ], empty ], 'area' ), 20 );
+	// A half-filled room must not be dropped silently.
+	assert.strictEqual( m.roomsTotal( [ rooms[ 0 ], { length: 3, width: NaN } ], 'area' ), null );
+	assert.strictEqual( m.roomsTotal( [ rooms[ 0 ], { length: 3, width: 0 } ], 'area' ), null );
+	assert.strictEqual( m.roomsTotal( [ empty ], 'area' ), null );
 } );
 
 check( 'Waste round trip', function () {

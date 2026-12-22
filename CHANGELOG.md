@@ -2,6 +2,15 @@
 
 All notable changes to Flooring Calculator for WooCommerce. The wp.org readme carries the same entries in short form.
 
+## 1.0.8
+
+- Room calculator: customers can add several rooms, areas and perimeters are summed up. An incomplete room is reported instead of ignored.
+- New setting "Show price per m², m or kg" for product lists and the product page, off by default. Variable products show the lowest price, each variation its own.
+- Fix: amounts of 1,000 and more were read wrongly once the field showed a thousands separator ("1.234,50" became 1.234).
+- Fix: total price and tax note follow the WooCommerce tax settings. "incl. VAT" no longer shows in shops without tax or with net prices.
+- Fix: areas keep their decimals in shops that show prices without decimals.
+- Tested with WordPress 7.2, WooCommerce 11.4 and PHP 8.6.
+
 ## 1.0.7
 
 - Variable products: the calculator, total price box and add to cart button line up when a product sample plugin adds margins to the variation form.

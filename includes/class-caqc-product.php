@@ -125,6 +125,27 @@ final class CAQC_Product {
 	}
 
 	/**
+	 * Measure sold with one piece, in the type's size unit; null if a price per measure makes no sense.
+	 *
+	 * @param WC_Product $product      Product, the parent for variations.
+	 * @param int        $variation_id Variation, 0 for none.
+	 */
+	public static function measure_per_piece( WC_Product $product, int $variation_id = 0 ): ?float {
+		$config = self::type_config( $product );
+
+		// Goods sold by the meter already have a price per meter.
+		if ( CAQC_Types::INPUT_NONE === $config['input'] || '' === (string) $config['size_unit'] ) {
+			return null;
+		}
+
+		if ( CAQC_Types::INPUT_GLUE === $config['input'] ) {
+			return self::to_float( self::meta( $product, self::META_PACK_SIZE ) );
+		}
+
+		return self::size_per_piece( $product, $variation_id );
+	}
+
+	/**
 	 * Waste percentage: own value, else the group default; variations use the parent.
 	 *
 	 * @param WC_Product|int $product Product or product ID.

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Flooring Calculator for WooCommerce readme 1.0.7\n"
+"Project-Id-Version: Flooring Calculator for WooCommerce readme 1.0.8\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -687,6 +687,12 @@ msgstr ""
 msgid ""
 "Flooring: enter the area, get the number of packs and the total price, "
 "optionally with waste."
+msgstr ""
+
+#. Found in changelog list item.
+msgid ""
+"Variable products: the calculator, total price box and add to cart button "
+"line up when a product sample plugin adds margins to the variation form."
 msgstr ""
 
 #. Found in changelog list item.

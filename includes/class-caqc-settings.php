@@ -20,6 +20,7 @@ final class CAQC_Settings {
 	const OPTION_WASTE_LENGTH = 'caqc_waste_percent_length';
 	const OPTION_TYPES        = 'caqc_enabled_types';
 	const OPTION_SHOW_TOTAL   = 'caqc_show_total';
+	const OPTION_UNIT_PRICE   = 'caqc_show_unit_price';
 	const OPTION_STOCK        = 'caqc_stock_in_size';
 	const OPTION_LENGTH_HINT  = 'caqc_length_hint';
 
@@ -119,6 +120,14 @@ final class CAQC_Settings {
 				'type'     => 'checkbox',
 				'default'  => 'yes',
 				'desc_tip' => __( 'Turn off if your theme already shows a running total.', 'flooring-calculator' ),
+			),
+			array(
+				'title'    => __( 'Show price per m², m or kg', 'flooring-calculator' ),
+				'desc'     => __( 'Show the price per unit of measure in product lists and on the product page', 'flooring-calculator' ),
+				'id'       => self::OPTION_UNIT_PRICE,
+				'type'     => 'checkbox',
+				'default'  => 'no',
+				'desc_tip' => __( 'Calculated from price and size per unit, for example "16.95 € / m²". Leave off if your theme or another plugin already shows a unit price.', 'flooring-calculator' ),
 			),
 			array(
 				'title'    => __( 'Convert stock display', 'flooring-calculator' ),
@@ -242,6 +251,13 @@ final class CAQC_Settings {
 	 */
 	public static function show_total(): bool {
 		return 'no' !== get_option( self::OPTION_SHOW_TOTAL, 'yes' );
+	}
+
+	/**
+	 * Should the price per m², m or kg be shown?
+	 */
+	public static function show_unit_price(): bool {
+		return 'yes' === get_option( self::OPTION_UNIT_PRICE, 'no' );
 	}
 
 	/**
